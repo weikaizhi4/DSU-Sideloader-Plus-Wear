@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Wear-only chrome and file browser strings. Shared screens reuse the phone strings. -->
+    <string name="wear_back">Back</string>
+    <string name="wear_refresh">Refresh</string>
+    <string name="wear_loading">Loading</string>
+    <string name="wear_prepare_workspace">Prepare workspace</string>
+    <string name="wear_i_understand">I understand</string>
+    <string name="wear_crown_hint">Rotate the crown or use ± while selected</string>
+    <string name="wear_file_picker">Choose image</string>
+    <string name="wear_parent_directory">Parent folder</string>
+    <string name="wear_directory_empty">No supported image files here</string>
+    <string name="wear_directory_unavailable">This folder cannot be read</string>
+    <string name="wear_storage_permission">File access is required to browse storage on this watch.</string>
+    <string name="wear_grant_access">Grant file access</string>
+    <string name="wear_no_logs">No installation logs yet</string>
+    <string name="wear_save_unsupported">No file picker is available to save this file</string>
+    <string name="wear_license_summary">Apache-2.0 app, Wear manager UI components derived from BakaSU (GPL-3.0)</string>
+</resources>

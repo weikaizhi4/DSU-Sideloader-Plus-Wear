@@ -68,6 +68,10 @@ class HomeViewModel @Inject constructor(
     private val hasAvailableStorage = storageStats.first
     private val maximumAllowedForAllocation = storageStats.second
 
+    /** Upper bound used by the watch build's crown stepper (GB). */
+    val maximumAllowedForAllocationGb: Int
+        get() = maximumAllowedForAllocation
+
     //
     // Helper methods used for controlling UI State
     //
@@ -470,6 +474,19 @@ class HomeViewModel @Inject constructor(
     //
     // File selection
     //
+
+    /**
+     * Watch builds expose their own [android.provider.DocumentsProvider] as the workspace because
+     * Wear OS often ships no DocumentsUI to grant a persisted SAF tree. No persistable grant is
+     * issued for a provider owned by this app, so the path is stored directly.
+     */
+    fun useInternalWorkspace(uri: Uri) {
+        viewModelScope.launch {
+            if (storageManager.arePermissionsGrantedToFolder(uri.toString())) {
+                updateStringPref(AppPrefs.SAF_PATH, uri.toString()) { initialChecks() }
+            }
+        }
+    }
 
     fun takeUriPermission(uri: Uri) {
         application.contentResolver.takePersistableUriPermission(

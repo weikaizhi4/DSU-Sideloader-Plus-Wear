@@ -40,6 +40,15 @@ class StorageManager(
     }
 
     fun arePermissionsGrantedToFolder(path: String): Boolean {
+        // A DocumentsProvider owned by this app has no persisted grant, but it is always readable
+        // and writable by us. Used by the watch build's built-in workspace.
+        if (path.startsWith("content://${appContext.packageName}.") && path.contains("/tree/")) {
+            val owned = DocumentFile.fromTreeUri(appContext, path.toUri())
+            if (owned != null && owned.exists()) {
+                rwPathAllowedByUser = path
+                return true
+            }
+        }
         val foldersUriPermissions = appContext.contentResolver.persistedUriPermissions
         for (folder in foldersUriPermissions) {
             val persistedUriString = folder.uri.toString()

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- 手表版专用文案；其余界面复用手机端已有翻译。 -->
+    <string name="wear_back">返回</string>
+    <string name="wear_refresh">刷新</string>
+    <string name="wear_loading">加载中</string>
+    <string name="wear_prepare_workspace">准备工作区</string>
+    <string name="wear_i_understand">我已了解</string>
+    <string name="wear_crown_hint">选中后转动表冠或点按 ±</string>
+    <string name="wear_file_picker">选择镜像</string>
+    <string name="wear_parent_directory">上级目录</string>
+    <string name="wear_directory_empty">此目录没有支持的镜像文件</string>
+    <string name="wear_directory_unavailable">无法读取此目录</string>
+    <string name="wear_storage_permission">需要文件访问权限才能在手表上浏览存储。</string>
+    <string name="wear_grant_access">授予文件访问权限</string>
+    <string name="wear_no_logs">暂无安装日志</string>
+    <string name="wear_save_unsupported">当前手表没有可用于保存文件的文件选择器</string>
+    <string name="wear_license_summary">应用主体为 Apache-2.0，Wear 管理界面组件来自 BakaSU（GPL-3.0）</string>
+</resources>

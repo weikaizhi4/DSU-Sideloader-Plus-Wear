@@ -17,7 +17,7 @@ val gitCommitsCount = providers.exec {
 }.standardOutput.asText.get().trim().toInt()
 
 val versionCode by extra { gitCommitsCount }
-val versionName by extra { "1.0.0" }
+val versionName by extra { "1.1.0" }
 val packageName by extra { "yangfentuozi.dsusideloaderplus" }
 
 tasks.register<Delete>("clean") {

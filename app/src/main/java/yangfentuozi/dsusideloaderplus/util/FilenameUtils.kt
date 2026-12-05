@@ -31,7 +31,15 @@ class FilenameUtils {
          */
         fun getFilePath(uri: Uri, addQuotes: Boolean = false): String {
             val input = uri.path.toString()
+            // Non-SAF URIs (for example FileProvider content URIs from the watch file browser)
+            // have no document path; return the URI unchanged instead of crashing.
+            if (!input.contains("/document/")) {
+                return if (addQuotes) "'$uri'" else uri.toString()
+            }
             val safStorage = input.split("/document/")[1].replace("/tree/", "")
+            // Non-SAF documents (for example an app-owned DocumentsProvider) have no volume
+            // prefix; return the URI rather than failing on the missing ':' separator.
+            if (!safStorage.contains(":")) return if (addQuotes) "'$uri'" else uri.toString()
             val path = safStorage.split(":")[1]
             if (path.contains("/storage/emulated")) {
                 return if (addQuotes) "'file://'$path" else "file://$path"

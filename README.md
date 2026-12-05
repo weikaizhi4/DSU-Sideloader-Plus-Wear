@@ -46,6 +46,48 @@ For testing builds, you can check artifacts at [Actions](https://github.com/yang
 
 For more usage information, you can check [Operation modes](#operation-modes)
 
+## Wear OS build
+
+This fork also ships a watch build of the app. It keeps the full DSU installation logic and
+replaces the Material 3 phone UI with the Wear manager interface from
+[BakaSU](https://github.com/Hanhanawa/BakaSU) (`wear_manager` branch): Wear Material 3 cards,
+a three page pager (Install · Images · Settings) and crown-first interaction.
+
+The build uses product flavours:
+
+| Flavour | Application ID | UI |
+| --- | --- | --- |
+| `phone` | `yangfentuozi.dsusideloaderplus` | original Material 3 UI |
+| `wear` | `yangfentuozi.dsusideloaderplus.wear` | Wear OS UI |
+
+```bash
+./gradlew :app:assembleWearDebug     # app/build/outputs/apk/wear/debug/app-wear-debug.apk
+./gradlew :app:assembleWearRelease   # app/build/outputs/apk/wear/release/app-wear-release.apk
+./gradlew :app:assemblePhoneRelease  # the unchanged phone build
+```
+
+Both variants share all installation code, services, permissions and translations from
+`app/src/main`; only screens live in `app/src/phone` and `app/src/wear`.
+
+### Watch-specific behaviour
+
+- **Rotary crown**: every list scrolls with the crown (`RotaryScrollableDefaults`). On the
+  installation confirmation page the crown edits the selected value (userdata size, optional image
+  size) one step per detent; tap a row to select it, or use the ± buttons.
+- **Workspace without DocumentsUI**: watches rarely ship a system folder picker, so the watch build
+  exposes its own `DocumentsProvider` (`<applicationId>.wearworkspace`) over its external files
+  directory. "Prepare workspace" on the home page enables it in one tap.
+- **Built-in file browser**: when no DocumentsUI is available, choosing a GSI/`.img`/`.zip`
+  falls back to an in-app browser with parent navigation and crown scrolling (needs "All files
+  access" on Android 11+).
+- **Watch-safe chrome**: round and square screen layouts, curved time text, scroll indicator and
+  the Wear M3 edge button replace the top app bar.
+
+### Licence note
+
+The Wear UI component files are derived from BakaSU (GPL-3.0). Distributing the `wear` APK
+therefore requires GPL-3.0 compliance; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
 ## Operation modes
 
 DSU Sideloader Plus supports multiple operation modes, they will define how our app will work, also, the operation mode is obtained automatically, and by now, is impossible to change it manually, the picked operation mode will be the best available (the priority is written below, in which, the most feature supported, is the highest number, and the most basic one is the lowest).

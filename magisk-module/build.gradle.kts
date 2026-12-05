@@ -15,7 +15,7 @@ tasks.register<Zip>("assembleMagiskModule") {
     val moduleDirectory = "$workDirectory/src/main/resources/module"
     val outDirectory = "$workDirectory/out"
 
-    val releaseApk = File("${System.getProperty("user.dir")}/app/build/outputs/apk/release/app-release.apk")
+    val releaseApk = File("${System.getProperty("user.dir")}/app/build/outputs/apk/phone/release/app-phone-release.apk")
 
     if (!releaseApk.exists()) {
         return@register

@@ -34,6 +34,23 @@ android {
         }
     }
 
+    /**
+     * [phone] keeps the Material 3 phone UI; [wear] is the Wear OS build with the BakaSU-derived
+     * Wear manager UI. Shared logic lives in src/main, phone-only screens in src/phone,
+     * watch-only screens in src/wear.
+     */
+    flavorDimensions += "form"
+    productFlavors {
+        create("phone") {
+            dimension = "form"
+        }
+        create("wear") {
+            dimension = "form"
+            applicationIdSuffix = ".wear"
+            versionNameSuffix = "-wear"
+        }
+    }
+
     signingConfigs {
         val releaseSigningConfig = getReleaseSigningConfig()
         if (releaseSigningConfig.exists()) {
@@ -85,6 +102,10 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    lint {
+        // Community translations are intentionally partial; untranslated strings fall back to values/.
+        disable += "MissingTranslation"
+    }
 }
 
 aboutLibraries {
@@ -95,32 +116,19 @@ aboutLibraries {
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
+    // Logic shared by the phone and watch builds.
+    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.documentfile)
-
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.runtime.livedata)
-    implementation(libs.androidx.compose.material.icons.extended)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.compose.ui)
 
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.preference.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-
-    implementation(libs.capsule)
-
     implementation(libs.google.dagger.hilt.android)
-    implementation(libs.androidx.hilt.navigation.compose)
     ksp(libs.google.dagger.hilt.compiler)
 
-    implementation(libs.google.android.material)
     implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.libsu.core)
@@ -137,4 +145,22 @@ dependencies {
     implementation(libs.hiddenapibypass)
 
     compileOnly(project(":hidden-api-stub"))
+
+    // Phone UI.
+    "phoneImplementation"(libs.androidx.appcompat)
+    "phoneImplementation"(libs.androidx.fragment.ktx)
+    "phoneImplementation"(libs.androidx.preference.ktx)
+    "phoneImplementation"(libs.androidx.navigation.compose)
+    "phoneImplementation"(libs.androidx.compose.material3)
+    "phoneImplementation"(libs.androidx.compose.runtime.livedata)
+    "phoneImplementation"(libs.androidx.compose.material.icons.extended)
+    "phoneImplementation"(libs.androidx.compose.ui.tooling.preview)
+    "phoneImplementation"(libs.capsule)
+    "phoneImplementation"(libs.google.android.material)
+
+    // Wear UI. The watch build only links Wear Material 3 and the core icon set.
+    "wearImplementation"(libs.androidx.wear.compose.foundation)
+    "wearImplementation"(libs.androidx.wear.compose.material3)
+    "wearImplementation"(libs.androidx.compose.material.icons.core)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }

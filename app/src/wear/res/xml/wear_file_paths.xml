@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Images picked in the built-in browser can live anywhere on shared storage. -->
+    <external-path name="sdcard" path="." />
+    <external-files-path name="app_external" path="." />
+    <files-path name="app_files" path="." />
+</paths>
