@@ -16,4 +16,10 @@
     <string name="wear_no_logs">No installation logs yet</string>
     <string name="wear_save_unsupported">No file picker is available to save this file</string>
     <string name="wear_license_summary">Apache-2.0 app, Wear manager UI components derived from BakaSU (GPL-3.0)</string>
+    <string name="wear_file_access_failed">Cannot access file</string>
+    <string name="wear_storage_permission_title">Storage access</string>
+    <string name="wear_storage_permission_message">Browsing shared storage on this watch needs the all-files access permission.</string>
+    <string name="wear_file_name">File name</string>
+    <string name="wear_file_exists">A file with this name already exists.</string>
+    <string name="wear_save_here">The new file is created in this folder.</string>
 </resources>

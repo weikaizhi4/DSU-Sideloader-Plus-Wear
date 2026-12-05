@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,6 +53,9 @@ val WearItemSpacing = 4.dp
 fun WearList(
     isLoading: Boolean = false,
     onBack: (() -> Unit)? = null,
+    onConfirm: (() -> Unit)? = null,
+    confirmLabel: String? = null,
+    confirmEnabled: Boolean = true,
     timeText: (@Composable () -> Unit)? = null,
     listState: TransformingLazyColumnState = rememberTransformingLazyColumnState(),
     contentPaddingTop: androidx.compose.ui.unit.Dp = 0.dp,
@@ -101,8 +105,23 @@ fun WearList(
         timeText = timeText,
         scrollIndicator = { if (!LocalScrollCaptureInProgress.current) WearScrollIndicator(listState) },
         edgeButton = {
-            if (onBack != null) {
-                EdgeButton(onClick = onBack) {
+            when {
+                onConfirm != null -> EdgeButton(
+                    onClick = onConfirm,
+                    enabled = confirmEnabled,
+                ) {
+                    if (confirmLabel != null) {
+                        WearAutoMarqueeText(confirmLabel)
+                    } else {
+                        Icon(
+                            Icons.Rounded.Check,
+                            contentDescription = stringResource(R.string.proceed),
+                            modifier = Modifier.padding(2.dp),
+                        )
+                    }
+                }
+
+                onBack != null -> EdgeButton(onClick = onBack) {
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.wear_back),

@@ -162,5 +162,6 @@ dependencies {
     "wearImplementation"(libs.androidx.wear.compose.foundation)
     "wearImplementation"(libs.androidx.wear.compose.material3)
     "wearImplementation"(libs.androidx.compose.material.icons.core)
+    "wearImplementation"(libs.libsu.io)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

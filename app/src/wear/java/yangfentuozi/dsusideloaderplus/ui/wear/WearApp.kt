@@ -53,11 +53,9 @@ import yangfentuozi.dsusideloaderplus.ui.screen.settings.SettingsViewModel
 import yangfentuozi.dsusideloaderplus.ui.wear.component.LocalWearToast
 import yangfentuozi.dsusideloaderplus.ui.wear.component.WearToastHost
 import yangfentuozi.dsusideloaderplus.ui.wear.component.WearToastState
-import yangfentuozi.dsusideloaderplus.ui.wear.file.WearPickedFiles
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearAboutPage
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearAdbPage
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearConfirmPage
-import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearFilePickerPage
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearImageActionsPage
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearImagesPage
 import yangfentuozi.dsusideloaderplus.ui.wear.screen.WearInstallPage
@@ -73,11 +71,10 @@ sealed interface WearRoute {
     data object Libraries : WearRoute
     data object Adb : WearRoute
     data object Logs : WearRoute
-    data object FilePicker : WearRoute
     data class ImageActions(val prefix: String, val name: String) : WearRoute
 }
 
-/** What the built-in file browser is currently choosing a file for. */
+/** What the picker is choosing a file for. */
 enum class WearFilePurpose { INSTALL_IMAGE, ADD_IMAGE, REPLACE_IMAGE }
 
 private const val PAGE_INSTALL = 0
@@ -117,8 +114,6 @@ fun WearApp(
 
     BackHandler(enabled = backStack.size > 1) { back() }
 
-    // The selected file for the built-in browser; the launcher path is used when a system picker exists.
-    var filePurpose by remember { mutableStateOf(WearFilePurpose.INSTALL_IMAGE) }
 
     val installPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -143,31 +138,17 @@ fun WearApp(
         if (uri != null) homeViewModel.saveLogs(uri)
     }
 
-    fun systemPickerAvailable(intent: Intent): Boolean =
-        intent.resolveActivity(context.packageManager) != null
-
+    /**
+     * Opens the document picker. Wear builds declare [WearFilePickerActivity] for the same
+     * intents, so this resolves to a working picker even when no DocumentsUI is installed.
+     */
     fun pick(purpose: WearFilePurpose) {
-        filePurpose = purpose
         val mime = if (purpose == WearFilePurpose.INSTALL_IMAGE) INSTALL_MIME_TYPES else IMAGE_MIME_TYPES
-        val probe = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-            addCategory(Intent.CATEGORY_OPENABLE)
-            type = "*/*"
-            putExtra(Intent.EXTRA_MIME_TYPES, mime)
+        when (purpose) {
+            WearFilePurpose.INSTALL_IMAGE -> installPicker.launch(mime)
+            WearFilePurpose.ADD_IMAGE -> imageAddPicker.launch(mime)
+            WearFilePurpose.REPLACE_IMAGE -> imageReplacePicker.launch(mime)
         }
-        val launcher = when (purpose) {
-            WearFilePurpose.INSTALL_IMAGE -> installPicker
-            WearFilePurpose.ADD_IMAGE -> imageAddPicker
-            WearFilePurpose.REPLACE_IMAGE -> imageReplacePicker
-        }
-        if (systemPickerAvailable(probe)) {
-            try {
-                launcher.launch(mime)
-                return
-            } catch (_: ActivityNotFoundException) {
-                // Fall through to the built-in browser.
-            }
-        }
-        navigate(WearRoute.FilePicker)
     }
 
     val pagerState = rememberPagerState(pageCount = { 3 })
@@ -239,30 +220,6 @@ fun WearApp(
                         onBack = ::back,
                         onSave = { saveLogsPicker.launch("dsu-installation.log") },
                         onCopy = { text -> copyToClipboard(context, text); toast.show(copiedText) },
-                    )
-
-                    WearRoute.FilePicker -> WearFilePickerPage(
-                        onBack = {
-                            back()
-                        },
-                        onPicked = { file ->
-                            val uri = WearPickedFiles.uriFor(context, file)
-                            back()
-                            when (filePurpose) {
-                                WearFilePurpose.INSTALL_IMAGE -> {
-                                    homeViewModel.onFileSelectionResult(uri)
-                                    if (homeViewModel.uiState.value.sheetDisplay == SheetDisplayState.CONFIRM_INSTALLATION) {
-                                        navigate(WearRoute.Confirm)
-                                    }
-                                }
-
-                                WearFilePurpose.ADD_IMAGE -> imagesViewModel.onNewImageFileSelectionResult(uri)
-                                WearFilePurpose.REPLACE_IMAGE -> {
-                                    imagesViewModel.onReplacementFileSelectionResult(uri)
-                                    if (backStack.last() is WearRoute.ImageActions) back()
-                                }
-                            }
-                        },
                     )
 
                     is WearRoute.ImageActions -> {

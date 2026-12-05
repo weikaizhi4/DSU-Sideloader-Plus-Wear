@@ -77,9 +77,12 @@ Both variants share all installation code, services, permissions and translation
 - **Workspace without DocumentsUI**: watches rarely ship a system folder picker, so the watch build
   exposes its own `DocumentsProvider` (`<applicationId>.wearworkspace`) over its external files
   directory. "Prepare workspace" on the home page enables it in one tap.
-- **Built-in file browser**: when no DocumentsUI is available, choosing a GSI/`.img`/`.zip`
-  falls back to an in-app browser with parent navigation and crown scrolling (needs "All files
-  access" on Android 11+).
+- **Built-in file picker**: the watch build declares `WearFilePickerActivity` for
+  `OPEN_DOCUMENT` / `GET_CONTENT` / `CREATE_DOCUMENT` with low priority, so every picker call
+  (install image, add/replace image, export image, save logs) works even when the watch ships no
+  DocumentsUI, while devices with a system picker keep using it. It ports the BakaSU manager picker:
+  root-aware browsing when root is available, all-files permission guidance, create-file support
+  with name editing, file sizes, parent navigation and crown scrolling.
 - **Watch-safe chrome**: round and square screen layouts, curved time text, scroll indicator and
   the Wear M3 edge button replace the top app bar.
 

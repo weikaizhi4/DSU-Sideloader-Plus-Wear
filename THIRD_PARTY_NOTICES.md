@@ -24,6 +24,11 @@ app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/component/WearSettingsW
 app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/component/WearCrownStepper.kt
 app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/component/WearToast.kt
 app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/component/WearLoadingIndicator.kt
+app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/component/WearTextInputPage.kt
+app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/screen/WearFilePage.kt
+app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/file/WearFileRepository.kt
+app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/file/WearFileViewModel.kt
+app/src/wear/java/yangfentuozi/dsusideloaderplus/ui/wear/WearFilePickerActivity.kt
 ```
 
 Because GPL-3.0 code is combined with the Apache-2.0 application, **any binary distribution of
